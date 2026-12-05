@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f2f28" />
+    <title>Join Queue | QFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="queue-card" id="joinView" aria-labelledby="joinTitle">
+        <header class="brand-header">
+          <a class="brand" href="../" aria-label="QFlow home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" role="img">
+                <path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>QFlow</span>
+          </a>
+          <span class="secure-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-10 0h11a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 17.5 20h-11A1.5 1.5 0 0 1 5 18.5v-7A1.5 1.5 0 0 1 6.5 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Secure
+          </span>
+        </header>
+
+        <div class="queue-content">
+          <div class="business-heading">
+            <span class="eyebrow">Join the queue</span>
+            <h1 id="joinTitle">Loading business...</h1>
+            <div class="service-pill" id="queueStatusPill">
+              <span class="service-dot" aria-hidden="true"></span>
+              <span id="queueStatusText">Checking queue...</span>
+            </div>
+          </div>
+
+          <form id="joinForm" novalidate>
+            <div class="field-group">
+              <label for="customerName">Your name</label>
+              <input id="customerName" name="name" type="text" autocomplete="name" placeholder="Enter your full name" maxlength="120" />
+              <span class="field-error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="customerPhone">Phone number</label>
+              <div class="phone-input">
+                <span class="country-code" aria-label="Country code">+237</span>
+                <input id="customerPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX" maxlength="15" />
+              </div>
+              <p class="phone-help">
+                We will notify you on this number. Please confirm it is correct.
+              </p>
+              <span class="field-error" id="phoneError" role="alert"></span>
+            </div>
+
+            <fieldset class="notification-field">
+              <legend>How should we notify you?</legend>
+              <div class="notification-options">
+                <label class="channel-card">
+                  <span class="channel-icon sms-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 3v-3.2A2 2 0 0 1 3 15V6a2 2 0 0 1 2-2Zm3 5h8m-8 4h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="channel-copy">
+                    <strong>SMS</strong>
+                    <small>Receive an SMS</small>
+                  </span>
+                  <input type="radio" name="notificationChannel" value="sms" checked />
+                  <span class="toggle" aria-hidden="true"></span>
+                </label>
+
+                <label class="channel-card">
+                  <span class="channel-icon whatsapp-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21l4.3-1.3A9.5 9.5 0 1 0 12 2.5Zm0 17.1c-1.5 0-3-.4-4.2-1.2l-.3-.2-2.5.7.7-2.4-.2-.3a7.7 7.7 0 1 1 6.5 3.4Zm4.2-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5.2-.4c.1-.2 0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.8.6.3 1.1.4 1.5.5.6.2 1.2.2 1.7.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="channel-copy">
+                    <strong>WhatsApp</strong>
+                    <small>Receive a message</small>
+                  </span>
+                  <input type="radio" name="notificationChannel" value="whatsapp" />
+                  <span class="toggle" aria-hidden="true"></span>
+                </label>
+              </div>
+              <span class="field-error" id="channelError" role="alert"></span>
+            </fieldset>
+
+            <button class="primary-button" type="submit">
+              Join Queue
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="ticket-card" id="ticketView" aria-labelledby="ticketTitle" hidden>
+        <header class="ticket-header">
+          <a class="brand brand-light" href="../" aria-label="QFlow home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </span>
+            <span>QFlow</span>
+          </a>
+          <span class="ticket-status"><span></span> Waiting</span>
+        </header>
+
+        <div class="ticket-content">
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <span class="eyebrow">You are in the queue</span>
+          <h1 id="ticketTitle">QFlow Queue</h1>
+          <p class="ticket-service" id="ticketServiceDate">Today</p>
+
+          <div class="ticket-number">
+            <span>Your ticket</span>
+            <strong id="ticketNumber">--</strong>
+          </div>
+
+          <div class="ticket-divider">
+            <span></span><i></i><span></span>
+          </div>
+
+          <div class="ticket-details">
+            <div>
+              <span>Position</span>
+              <strong id="queuePosition">--</strong>
+            </div>
+            <div>
+              <span>Est. wait</span>
+              <strong id="waitTime">--</strong>
+            </div>
+          </div>
+
+          <div class="ticket-person">
+            <span class="person-avatar" id="personInitial">-</span>
+            <div>
+              <strong id="ticketName">--</strong>
+              <span id="ticketPhone">--</span>
+            </div>
+            <span class="channel-badge" id="ticketChannel">SMS</span>
+          </div>
+
+          <button class="secondary-button" id="leaveQueue" type="button">Leave Queue</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+      <form method="dialog" id="confirmForm">
+        <button class="dialog-close" type="button" id="closeDialog" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8 10V7.8a4 4 0 0 1 8 0V10m-9 0h10a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 17 20H7a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 7 10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 14v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h2 id="confirmTitle">Confirm your number</h2>
+        <p>We will use this number to send you queue updates. Please confirm it is correct.</p>
+        <div class="confirmed-number" id="confirmedNumber">+237 6XX XX XX XX</div>
+        <button class="primary-button" type="submit" id="confirmJoin">Yes, confirm &amp; join</button>
+        <button class="text-button" type="button" id="editNumber">No, edit number</button>
+      </form>
+    </dialog>
+
+    <dialog class="confirm-dialog small-dialog" id="leaveDialog" aria-labelledby="leaveTitle">
+      <form method="dialog" id="leaveForm">
+        <div class="dialog-icon warning-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 8v5m0 3h.01M10.3 4.2 3.1 17a2 2 0 0 0 1.7 3h14.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h2 id="leaveTitle">Leave the queue?</h2>
+        <p>This will cancel your ticket. You will need to join again to get a new number.</p>
+        <button class="danger-button" type="submit" value="leave">Leave Queue</button>
+        <button class="text-button" type="button" id="stayInQueue">Stay in queue</button>
+      </form>
+    </dialog>
+
+    <script src="../config.js"></script>
+    <script src="../js/core/api-client.js"></script>
+    <script src="../js/pages/join.js"></script>
+  </body>
+</html>

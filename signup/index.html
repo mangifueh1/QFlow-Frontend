@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f3" />
+    <meta name="description" content="Register your business on QFlow and start your 30-day free trial. No payment required." />
+    <title>Business Sign Up | QFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/marketing.css" />
+    <script src="../config.js"></script>
+  </head>
+  <body>
+    <header class="site-header"><nav class="navigation page-width" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="QFlow home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>QFlow</span></a>
+      <div class="nav-links"><a href="/">Home</a><a href="/features/">Features</a><a href="/how-it-works/">How It Works</a><a href="/solutions/">Solutions</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="/login/">Login</a></div>
+      <div class="nav-actions"><a class="button button-small" href="/login/">Log in <span aria-hidden="true">→</span></a></div>
+    </nav></header>
+
+    <main>
+      <section class="auth-page page-width">
+        <div class="auth-card">
+          <div class="auth-header">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> 30-Day Free Trial</p>
+            <h1>Start managing your queues</h1>
+            <p>Create your business account in seconds. No credit card or payment required.</p>
+          </div>
+
+          <div id="statusMessage" class="form-status" role="alert" aria-live="polite"></div>
+
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label>Select subscription plan</label>
+              <div class="plan-select-grid" role="radiogroup" aria-label="Select your subscription plan">
+                <label class="plan-option" id="planStarterOpt">
+                  <input type="radio" name="plan" value="starter" />
+                  <strong>Starter</strong>
+                  <span class="option-price">5,000 FCFA/mo</span>
+                  <span class="option-trial">30-day free trial</span>
+                </label>
+                <label class="plan-option selected" id="planProOpt">
+                  <input type="radio" name="plan" value="professional" checked />
+                  <strong>Professional</strong>
+                  <span class="option-price">19,900 FCFA/mo</span>
+                  <span class="option-trial">Recommended · 30-day trial</span>
+                </label>
+                <label class="plan-option" id="planEnterpriseOpt">
+                  <input type="radio" name="plan" value="enterprise" />
+                  <strong>Enterprise</strong>
+                  <span class="option-price">Custom</span>
+                  <span class="option-trial">30-day trial</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="businessName">Business name</label>
+              <input class="form-input" id="businessName" name="businessName" type="text" autocomplete="organization" placeholder="e.g. Douala Central Clinic" maxlength="120" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Business email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@yourbusiness.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone number <span class="label-optional">(optional)</span></label>
+              <input class="form-input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="6XX XX XX XX" maxlength="15" />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password (minimum 10 characters)</label>
+              <div class="input-with-button">
+                <input class="form-input" id="password" name="password" type="password" autocomplete="new-password" placeholder="At least 10 characters" minlength="10" maxlength="72" required />
+                <button type="button" class="toggle-password-btn" id="togglePasswordBtn">Show</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm password</label>
+              <div class="input-with-button">
+                <input class="form-input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required />
+                <button type="button" class="toggle-password-btn" id="toggleConfirmBtn">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" class="button auth-submit-btn" id="submitBtn">
+              Start 30-Day Free Trial <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Already have an account? <a href="/login/" class="form-link">Log in</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width"><a class="brand footer-brand" href="/"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>QFlow</span></a><p>Queue management for better service operations.</p><div class="footer-links"><a href="/pricing/">Pricing</a><a href="/login/">Login</a><a href="/signup/">Sign Up</a><a href="/contact/">Contact</a></div><span class="copyright">© 2026 QFlow</span></footer>
+
+    <script src="../js/pages/signup.js"></script>
+  </body>
+</html>

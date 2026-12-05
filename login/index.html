@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f3" />
+    <meta name="description" content="Log in to your QFlow business dashboard to manage customer queues and view live service operations." />
+    <title>Business Login | QFlow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/marketing.css" />
+    <script src="../config.js"></script>
+  </head>
+  <body>
+    <header class="site-header"><nav class="navigation page-width" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="QFlow home"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>QFlow</span></a>
+      <div class="nav-links"><a href="/">Home</a><a href="/features/">Features</a><a href="/how-it-works/">How It Works</a><a href="/solutions/">Solutions</a><a href="/pricing/">Pricing</a><a href="/contact/">Contact</a><a href="/login/">Login</a></div>
+      <div class="nav-actions"><a class="button button-small" href="/signup/">Get Started <span aria-hidden="true">→</span></a></div>
+    </nav></header>
+
+    <main>
+      <section class="auth-page page-width">
+        <div class="auth-card">
+          <div class="auth-header">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Business Portal</p>
+            <h1>Welcome back</h1>
+            <p>Log in to manage your active queues and monitor live customer flow.</p>
+          </div>
+
+          <div id="statusMessage" class="form-status" role="alert" aria-live="polite"></div>
+
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-group">
+              <label for="email">Business email</label>
+              <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@yourbusiness.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <div class="input-with-button">
+                <input class="form-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button type="button" class="toggle-password-btn" id="togglePasswordBtn" aria-label="Toggle password visibility">Show</button>
+              </div>
+            </div>
+
+            <div class="form-row-between">
+              <label class="remember-label">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
+                <span>Remember me</span>
+              </label>
+              <a href="/contact/#get-started" class="form-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="button auth-submit-btn" id="submitBtn">
+              Log in to Dashboard <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            Don't have a business account? <a href="/signup/" class="form-link">Start 30-day free trial</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width"><a class="brand footer-brand" href="/"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 9.5h18v7.2c0 7.7-5.3 11.8-9 13.8-3.7-2-9-6.1-9-13.8V9.5h18Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 13.5v13M24 13.5v13M16 18.8h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>QFlow</span></a><p>Queue management for better service operations.</p><div class="footer-links"><a href="/pricing/">Pricing</a><a href="/login/">Login</a><a href="/signup/">Sign Up</a><a href="/contact/">Contact</a></div><span class="copyright">© 2026 QFlow</span></footer>
+
+    <script src="../js/pages/login.js"></script>
+  </body>
+</html>
